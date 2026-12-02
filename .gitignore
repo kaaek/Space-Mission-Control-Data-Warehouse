@@ -1,0 +1,10 @@
+# Heavy, re-downloadable local tooling (see tools/SETUP.md)
+tools/docxenv/
+tools/metabase/
+tools/pgadmin/
+tools/pipcache/
+# Generated / local noise
+__pycache__/
+*.pyc
+*.log
+.DS_Store

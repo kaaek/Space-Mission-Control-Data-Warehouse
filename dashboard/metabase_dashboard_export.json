@@ -1,0 +1,1627 @@
+{
+ "description": "Data mart dm_ops (spacecraft operations). Filters: date, spacecraft type, agency country.",
+ "archived": false,
+ "view_count": 0,
+ "collection_position": null,
+ "dashcards": [
+  {
+   "size_x": 8,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "AQ-01..04: volume of telemetry readings behind the dashboard.",
+    "archived": false,
+    "view_count": 0,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": 12,
+    "result_metadata": [
+     {
+      "semantic_type": "type/Quantity",
+      "lib/deduplicated-name": "sum",
+      "lib/original-name": "sum",
+      "name": "sum",
+      "lib/source": "source/aggregations",
+      "lib/source-column-alias": "sum",
+      "source": "aggregation",
+      "field_ref": [
+       "aggregation",
+       0
+      ],
+      "effective_type": "type/Integer",
+      "lib/desired-column-alias": "sum",
+      "display_name": "Sum of Reading Count",
+      "base_type": "type/Integer"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 24,
+    "database_id": 2,
+    "metabot_chart_id": null,
+    "enable_embedding": false,
+    "collection_id": null,
+    "query_type": "query",
+    "download_perms": "full",
+    "name": "Telemetry readings analysed",
+    "public_uuid_prefix": null,
+    "document_id": null,
+    "last_used_at": "2026-12-01T19:42:26.78449+02:00",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-01T19:42:26.78449+02:00",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "stages": [
+      {
+       "source-table": 12,
+       "lib/type": "mbql.stage/mbql",
+       "aggregation": [
+        [
+         "sum",
+         {
+          "lib/uuid": "31436916-fca1-4939-a6a9-bdbea65033cf"
+         },
+         [
+          "field",
+          {
+           "base-type": "type/Integer",
+           "lib/uuid": "3e48b05b-f7e4-4eb6-91a3-10cca9dfb857",
+           "effective-type": "type/Integer"
+          },
+          105
+         ]
+        ]
+       ]
+      }
+     ],
+     "lib/type": "mbql/query",
+     "database": 2
+    },
+    "dimension_mappings": null,
+    "id": 40,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "metabot_conversation_id": null,
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "5r6GN9ByXMQttHNyIBBbb",
+    "collection_preview": true,
+    "visualization_settings": {
+     "scalar.field": "sum"
+    },
+    "metabase_version": "v0.65.8 (b59d815)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-01T19:42:26.78449+02:00",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-01T19:42:27.372791+02:00",
+   "col": 0,
+   "id": 37,
+   "parameter_mappings": [
+    {
+     "parameter_id": "date",
+     "card_id": 40,
+     "target": [
+      "dimension",
+      [
+       "field",
+       73,
+       {
+        "source-field": 103
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "sctype",
+     "card_id": 40,
+     "target": [
+      "dimension",
+      [
+       "field",
+       92,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "country",
+     "card_id": 40,
+     "target": [
+      "dimension",
+      [
+       "field",
+       96,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    }
+   ],
+   "card_id": 40,
+   "entity_id": "PldiAg7LYWdyQQsTDLG5R",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-12-01T19:42:27.372791+02:00",
+   "row": 0
+  },
+  {
+   "size_x": 8,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "AQ-02: readings with battery below 20 %.",
+    "archived": false,
+    "view_count": 0,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": 12,
+    "result_metadata": [
+     {
+      "lib/deduplicated-name": "sum",
+      "lib/original-name": "sum",
+      "name": "sum",
+      "lib/source": "source/aggregations",
+      "lib/source-column-alias": "sum",
+      "source": "aggregation",
+      "field_ref": [
+       "aggregation",
+       0
+      ],
+      "effective_type": "type/Integer",
+      "lib/desired-column-alias": "sum",
+      "display_name": "Sum of Low Battery Readings",
+      "base_type": "type/Integer"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 24,
+    "database_id": 2,
+    "metabot_chart_id": null,
+    "enable_embedding": false,
+    "collection_id": null,
+    "query_type": "query",
+    "download_perms": "full",
+    "name": "Low-battery readings (< 20 %)",
+    "public_uuid_prefix": null,
+    "document_id": null,
+    "last_used_at": "2026-12-01T19:42:26.871295+02:00",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-01T19:42:26.871295+02:00",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "stages": [
+      {
+       "source-table": 12,
+       "lib/type": "mbql.stage/mbql",
+       "aggregation": [
+        [
+         "sum",
+         {
+          "lib/uuid": "2e7b8791-9c1b-4847-92f3-209280ea2d8a"
+         },
+         [
+          "field",
+          {
+           "base-type": "type/Integer",
+           "lib/uuid": "5a45fb73-1fba-48d1-a89a-363aa6684b45",
+           "effective-type": "type/Integer"
+          },
+          112
+         ]
+        ]
+       ]
+      }
+     ],
+     "lib/type": "mbql/query",
+     "database": 2
+    },
+    "dimension_mappings": null,
+    "id": 41,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "metabot_conversation_id": null,
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "RnMUaCngcWJDt9PRjsRxA",
+    "collection_preview": true,
+    "visualization_settings": {
+     "scalar.field": "sum"
+    },
+    "metabase_version": "v0.65.8 (b59d815)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-01T19:42:26.871295+02:00",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-01T19:42:27.372791+02:00",
+   "col": 8,
+   "id": 38,
+   "parameter_mappings": [
+    {
+     "parameter_id": "date",
+     "card_id": 41,
+     "target": [
+      "dimension",
+      [
+       "field",
+       73,
+       {
+        "source-field": 103
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "sctype",
+     "card_id": 41,
+     "target": [
+      "dimension",
+      [
+       "field",
+       92,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "country",
+     "card_id": 41,
+     "target": [
+      "dimension",
+      [
+       "field",
+       96,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    }
+   ],
+   "card_id": 41,
+   "entity_id": "VCSmple8nswhkX4MoF0eZ",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-12-01T19:42:27.372791+02:00",
+   "row": 0
+  },
+  {
+   "size_x": 8,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "Average of the daily average battery level.",
+    "archived": false,
+    "view_count": 0,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": 12,
+    "result_metadata": [
+     {
+      "lib/deduplicated-name": "avg",
+      "lib/original-name": "avg",
+      "name": "avg",
+      "lib/source": "source/aggregations",
+      "lib/source-column-alias": "avg",
+      "source": "aggregation",
+      "field_ref": [
+       "aggregation",
+       0
+      ],
+      "effective_type": "type/Float",
+      "lib/desired-column-alias": "avg",
+      "display_name": "Average of Avg Battery Pct",
+      "base_type": "type/Float"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 24,
+    "database_id": 2,
+    "metabot_chart_id": null,
+    "enable_embedding": false,
+    "collection_id": null,
+    "query_type": "query",
+    "download_perms": "full",
+    "name": "Average battery level (%)",
+    "public_uuid_prefix": null,
+    "document_id": null,
+    "last_used_at": "2026-12-01T19:42:26.922049+02:00",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-01T19:42:26.922049+02:00",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "stages": [
+      {
+       "source-table": 12,
+       "lib/type": "mbql.stage/mbql",
+       "aggregation": [
+        [
+         "avg",
+         {
+          "lib/uuid": "ed26409f-13a9-459b-ac41-2b2d798013d8"
+         },
+         [
+          "field",
+          {
+           "base-type": "type/Decimal",
+           "lib/uuid": "5d3b3553-056f-4198-9015-c17a4e6aefbe",
+           "effective-type": "type/Decimal"
+          },
+          106
+         ]
+        ]
+       ]
+      }
+     ],
+     "lib/type": "mbql/query",
+     "database": 2
+    },
+    "dimension_mappings": null,
+    "id": 42,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "metabot_conversation_id": null,
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "2Yn829tdbg17JbVvnZXWf",
+    "collection_preview": true,
+    "visualization_settings": {
+     "scalar.field": "avg",
+     "scalar.decimals": 1
+    },
+    "metabase_version": "v0.65.8 (b59d815)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-01T19:42:26.922049+02:00",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-01T19:42:27.372791+02:00",
+   "col": 16,
+   "id": 39,
+   "parameter_mappings": [
+    {
+     "parameter_id": "date",
+     "card_id": 42,
+     "target": [
+      "dimension",
+      [
+       "field",
+       73,
+       {
+        "source-field": 103
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "sctype",
+     "card_id": 42,
+     "target": [
+      "dimension",
+      [
+       "field",
+       92,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "country",
+     "card_id": 42,
+     "target": [
+      "dimension",
+      [
+       "field",
+       96,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    }
+   ],
+   "card_id": 42,
+   "entity_id": "siyiyUz18AUYsg8fjA-iJ",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-12-01T19:42:27.372791+02:00",
+   "row": 0
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "AQ-03: which spacecraft run the lowest battery levels.",
+    "archived": false,
+    "view_count": 0,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": 12,
+    "result_metadata": [
+     {
+      "database_type": "varchar",
+      "semantic_type": "type/Category",
+      "table_id": 11,
+      "lib/deduplicated-name": "spacecraft_name",
+      "lib/original-name": "spacecraft_name",
+      "lib/breakout?": true,
+      "name": "spacecraft_name",
+      "lib/source": "source/implicitly-joinable",
+      "lib/source-column-alias": "spacecraft_name",
+      "lib/original-display-name": "Spacecraft Name",
+      "source": "breakout",
+      "fk_field_id": 102,
+      "field_ref": [
+       "field",
+       91,
+       {
+        "source-field": 102
+       }
+      ],
+      "lib/transformation-added-base-type": true,
+      "effective_type": "type/Text",
+      "active": true,
+      "id": 91,
+      "lib/desired-column-alias": "dim_spacecraft__via__spacecraft_key__spacecraft_name",
+      "position": 2,
+      "visibility_type": "normal",
+      "display_name": "Spacecraft Key \u2192 Spacecraft Name",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 16,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 12.222222222222221,
+         "mode-fraction": 0.1111111111111111,
+         "top-3-fraction": 0.2777777777777778
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "lib/deduplicated-name": "avg",
+      "lib/original-name": "avg",
+      "name": "avg",
+      "lib/source": "source/aggregations",
+      "lib/source-column-alias": "avg",
+      "source": "aggregation",
+      "field_ref": [
+       "aggregation",
+       0
+      ],
+      "effective_type": "type/Float",
+      "lib/desired-column-alias": "avg",
+      "display_name": "Average of Avg Battery Pct",
+      "base_type": "type/Float"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 24,
+    "database_id": 2,
+    "metabot_chart_id": null,
+    "enable_embedding": false,
+    "collection_id": null,
+    "query_type": "query",
+    "download_perms": "full",
+    "name": "Average battery level by spacecraft (%)",
+    "public_uuid_prefix": null,
+    "document_id": null,
+    "last_used_at": "2026-12-01T19:42:27.005811+02:00",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-01T19:42:27.005811+02:00",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "stages": [
+      {
+       "aggregation": [
+        [
+         "avg",
+         {
+          "lib/uuid": "01ed1b4a-4bf5-432f-9b7e-23f9b2a3f649"
+         },
+         [
+          "field",
+          {
+           "base-type": "type/Decimal",
+           "lib/uuid": "ad03a766-bbc8-4924-ac1f-23469a4c4c14",
+           "effective-type": "type/Decimal"
+          },
+          106
+         ]
+        ]
+       ],
+       "lib/type": "mbql.stage/mbql",
+       "source-table": 12,
+       "breakout": [
+        [
+         "field",
+         {
+          "base-type": "type/Text",
+          "source-field": 102,
+          "lib/uuid": "e4e933bb-3431-48ad-9de0-a6b361dc34a3",
+          "effective-type": "type/Text"
+         },
+         91
+        ]
+       ]
+      }
+     ],
+     "lib/type": "mbql/query",
+     "database": 2
+    },
+    "dimension_mappings": null,
+    "id": 43,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "metabot_conversation_id": null,
+    "display": "bar",
+    "archived_directly": false,
+    "entity_id": "UiLMV9PPS8WZwGjhoK_7_",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.dimensions": [
+      "spacecraft_name"
+     ],
+     "graph.x_axis.title_text": "Spacecraft",
+     "graph.y_axis.title_text": "Average battery level (%)",
+     "graph.y_axis.min": 50,
+     "graph.show_values": true,
+     "graph.label_value_formatting": "compact",
+     "graph.metrics": [
+      "avg"
+     ]
+    },
+    "metabase_version": "v0.65.8 (b59d815)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-01T19:42:27.005811+02:00",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-01T19:42:27.372791+02:00",
+   "col": 0,
+   "id": 40,
+   "parameter_mappings": [
+    {
+     "parameter_id": "date",
+     "card_id": 43,
+     "target": [
+      "dimension",
+      [
+       "field",
+       73,
+       {
+        "source-field": 103
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "sctype",
+     "card_id": 43,
+     "target": [
+      "dimension",
+      [
+       "field",
+       92,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "country",
+     "card_id": 43,
+     "target": [
+      "dimension",
+      [
+       "field",
+       96,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    }
+   ],
+   "card_id": 43,
+   "entity_id": "9gJxOH45WZ_dt-jiv-HNS",
+   "visualization_settings": {},
+   "size_y": 7,
+   "dashboard_id": 2,
+   "created_at": "2026-12-01T19:42:27.372791+02:00",
+   "row": 3
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "AQ-02/AQ-05: trend of low-battery readings; drill down year > quarter > month > day.",
+    "archived": false,
+    "view_count": 0,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": 12,
+    "result_metadata": [
+     {
+      "database_type": "date",
+      "table_id": 9,
+      "lib/temporal-unit": "month",
+      "lib/deduplicated-name": "full_date",
+      "lib/original-name": "full_date",
+      "lib/breakout?": true,
+      "unit": "month",
+      "name": "full_date",
+      "lib/source": "source/implicitly-joinable",
+      "lib/source-column-alias": "full_date",
+      "lib/original-display-name": "Full Date",
+      "source": "breakout",
+      "fk_field_id": 103,
+      "field_ref": [
+       "field",
+       73,
+       {
+        "temporal-unit": "month",
+        "source-field": 103
+       }
+      ],
+      "lib/transformation-added-base-type": true,
+      "effective_type": "type/Date",
+      "active": true,
+      "id": 73,
+      "lib/desired-column-alias": "dim_date__via__date_key__full_date",
+      "position": 1,
+      "visibility_type": "normal",
+      "inherited_temporal_unit": "month",
+      "display_name": "Date Key \u2192 Full Date: Month",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 5478,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/DateTime": {
+         "earliest": "2013-01-01",
+         "latest": "2027-12-31",
+         "mode-fraction": 0.00018254837531945966,
+         "top-3-fraction": 0.000547645125958379
+        }
+       }
+      },
+      "base_type": "type/Date"
+     },
+     {
+      "lib/deduplicated-name": "sum",
+      "lib/original-name": "sum",
+      "name": "sum",
+      "lib/source": "source/aggregations",
+      "lib/source-column-alias": "sum",
+      "source": "aggregation",
+      "field_ref": [
+       "aggregation",
+       0
+      ],
+      "effective_type": "type/Integer",
+      "lib/desired-column-alias": "sum",
+      "display_name": "Sum of Low Battery Readings",
+      "base_type": "type/Integer"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 24,
+    "database_id": 2,
+    "metabot_chart_id": null,
+    "enable_embedding": false,
+    "collection_id": null,
+    "query_type": "query",
+    "download_perms": "full",
+    "name": "Low-battery readings per month",
+    "public_uuid_prefix": null,
+    "document_id": null,
+    "last_used_at": "2026-12-01T19:42:27.069679+02:00",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-01T19:42:27.069679+02:00",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "stages": [
+      {
+       "aggregation": [
+        [
+         "sum",
+         {
+          "lib/uuid": "b0dbd562-4439-4f11-b993-0e7f784f24f3"
+         },
+         [
+          "field",
+          {
+           "base-type": "type/Integer",
+           "lib/uuid": "4bfd817f-f41a-4a4f-a128-bc060a314fc5",
+           "effective-type": "type/Integer"
+          },
+          112
+         ]
+        ]
+       ],
+       "lib/type": "mbql.stage/mbql",
+       "source-table": 12,
+       "breakout": [
+        [
+         "field",
+         {
+          "base-type": "type/Date",
+          "source-field": 103,
+          "temporal-unit": "month",
+          "lib/uuid": "9055b918-d27d-46ba-86d4-316d789bc4ca",
+          "effective-type": "type/Date"
+         },
+         73
+        ]
+       ]
+      }
+     ],
+     "lib/type": "mbql/query",
+     "database": 2
+    },
+    "dimension_mappings": null,
+    "id": 44,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "metabot_conversation_id": null,
+    "display": "line",
+    "archived_directly": false,
+    "entity_id": "vAxnOs8hDWssVHXLIsCVi",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.dimensions": [
+      "full_date"
+     ],
+     "graph.x_axis.title_text": "Month (click a point to drill down to weeks and days)",
+     "graph.y_axis.title_text": "Readings with battery < 20 %",
+     "graph.metrics": [
+      "sum"
+     ]
+    },
+    "metabase_version": "v0.65.8 (b59d815)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-01T19:42:27.069679+02:00",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-01T19:42:27.372791+02:00",
+   "col": 12,
+   "id": 41,
+   "parameter_mappings": [
+    {
+     "parameter_id": "date",
+     "card_id": 44,
+     "target": [
+      "dimension",
+      [
+       "field",
+       73,
+       {
+        "source-field": 103
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "sctype",
+     "card_id": 44,
+     "target": [
+      "dimension",
+      [
+       "field",
+       92,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "country",
+     "card_id": 44,
+     "target": [
+      "dimension",
+      [
+       "field",
+       96,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    }
+   ],
+   "card_id": 44,
+   "entity_id": "la2d-vD7yASPIe_O_xmvM",
+   "visualization_settings": {},
+   "size_y": 7,
+   "dashboard_id": 2,
+   "created_at": "2026-12-01T19:42:27.372791+02:00",
+   "row": 3
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "AQ-04: does solar activity (external data) degrade signal strength, and does the orbit matter?",
+    "archived": false,
+    "view_count": 0,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": 12,
+    "result_metadata": [
+     {
+      "database_type": "varchar",
+      "semantic_type": "type/Category",
+      "table_id": 9,
+      "lib/deduplicated-name": "solar_activity_level",
+      "lib/original-name": "solar_activity_level",
+      "lib/breakout?": true,
+      "name": "solar_activity_level",
+      "lib/source": "source/implicitly-joinable",
+      "lib/source-column-alias": "solar_activity_level",
+      "lib/original-display-name": "Solar Activity Level",
+      "source": "breakout",
+      "fk_field_id": 103,
+      "field_ref": [
+       "field",
+       83,
+       {
+        "source-field": 103
+       }
+      ],
+      "lib/transformation-added-base-type": true,
+      "effective_type": "type/Text",
+      "active": true,
+      "id": 83,
+      "lib/desired-column-alias": "dim_date__via__date_key__solar_activity_level",
+      "position": 11,
+      "visibility_type": "normal",
+      "display_name": "Date Key \u2192 Solar Activity Level",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 5,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 6.875319459656809,
+         "mode-fraction": 0.2946330777656079,
+         "top-3-fraction": 0.8315078495801388
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "varchar",
+      "semantic_type": "type/Category",
+      "table_id": 10,
+      "lib/deduplicated-name": "orbit_type",
+      "lib/original-name": "orbit_type",
+      "lib/breakout?": true,
+      "name": "orbit_type",
+      "lib/source": "source/implicitly-joinable",
+      "lib/source-column-alias": "orbit_type",
+      "lib/original-display-name": "Orbit Type",
+      "source": "breakout",
+      "fk_field_id": 104,
+      "field_ref": [
+       "field",
+       85,
+       {
+        "source-field": 104
+       }
+      ],
+      "lib/transformation-added-base-type": true,
+      "effective_type": "type/Text",
+      "active": true,
+      "id": 85,
+      "lib/desired-column-alias": "dim_orbit__via__orbit_key__orbit_type",
+      "position": 1,
+      "visibility_type": "normal",
+      "display_name": "Orbit Key \u2192 Orbit Type",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 6,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 5.0,
+         "mode-fraction": 0.2857142857142857,
+         "top-3-fraction": 0.5714285714285714
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "lib/deduplicated-name": "avg",
+      "lib/original-name": "avg",
+      "name": "avg",
+      "lib/source": "source/aggregations",
+      "lib/source-column-alias": "avg",
+      "source": "aggregation",
+      "field_ref": [
+       "aggregation",
+       0
+      ],
+      "effective_type": "type/Float",
+      "lib/desired-column-alias": "avg",
+      "display_name": "Average of Avg Signal Dbm",
+      "base_type": "type/Float"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 24,
+    "database_id": 2,
+    "metabot_chart_id": null,
+    "enable_embedding": false,
+    "collection_id": null,
+    "query_type": "query",
+    "download_perms": "full",
+    "name": "Average signal strength by solar activity and orbit (dBm)",
+    "public_uuid_prefix": null,
+    "document_id": null,
+    "last_used_at": "2026-12-01T19:42:27.131312+02:00",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-01T19:42:27.131312+02:00",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "stages": [
+      {
+       "aggregation": [
+        [
+         "avg",
+         {
+          "lib/uuid": "54e904b9-abf5-480d-9777-01aed399f095"
+         },
+         [
+          "field",
+          {
+           "base-type": "type/Decimal",
+           "lib/uuid": "e81df25a-364a-4cbf-b685-6e49ef55cce6",
+           "effective-type": "type/Decimal"
+          },
+          111
+         ]
+        ]
+       ],
+       "lib/type": "mbql.stage/mbql",
+       "source-table": 12,
+       "breakout": [
+        [
+         "field",
+         {
+          "base-type": "type/Text",
+          "source-field": 103,
+          "lib/uuid": "9ded1dc0-d9a3-4c21-bbf7-7367a508b315",
+          "effective-type": "type/Text"
+         },
+         83
+        ],
+        [
+         "field",
+         {
+          "base-type": "type/Text",
+          "source-field": 104,
+          "lib/uuid": "b789aa91-def6-410c-8da0-107446bb77cd",
+          "effective-type": "type/Text"
+         },
+         85
+        ]
+       ]
+      }
+     ],
+     "lib/type": "mbql/query",
+     "database": 2
+    },
+    "dimension_mappings": null,
+    "id": 45,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "metabot_conversation_id": null,
+    "display": "bar",
+    "archived_directly": false,
+    "entity_id": "TSEfAo5iXTceJk9wEL1l0",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.dimensions": [
+      "solar_activity_level",
+      "orbit_type"
+     ],
+     "graph.x_axis.title_text": "Solar activity level (NOAA/SILSO sunspot number)",
+     "graph.y_axis.title_text": "Average signal strength (dBm, closer to 0 is better)",
+     "stackable.stack_type": null,
+     "graph.metrics": [
+      "avg"
+     ]
+    },
+    "metabase_version": "v0.65.8 (b59d815)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-01T19:42:27.131312+02:00",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-01T19:42:27.372791+02:00",
+   "col": 0,
+   "id": 42,
+   "parameter_mappings": [
+    {
+     "parameter_id": "date",
+     "card_id": 45,
+     "target": [
+      "dimension",
+      [
+       "field",
+       73,
+       {
+        "source-field": 103
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "sctype",
+     "card_id": 45,
+     "target": [
+      "dimension",
+      [
+       "field",
+       92,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "country",
+     "card_id": 45,
+     "target": [
+      "dimension",
+      [
+       "field",
+       96,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    }
+   ],
+   "card_id": 45,
+   "entity_id": "eF-llwVe-ToenU4jm7p6l",
+   "visualization_settings": {},
+   "size_y": 7,
+   "dashboard_id": 2,
+   "created_at": "2026-12-01T19:42:27.372791+02:00",
+   "row": 10
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "AQ-01: where do the low-battery readings concentrate?",
+    "archived": false,
+    "view_count": 0,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": 12,
+    "result_metadata": [
+     {
+      "database_type": "varchar",
+      "semantic_type": "type/Category",
+      "table_id": 11,
+      "lib/deduplicated-name": "spacecraft_type",
+      "lib/original-name": "spacecraft_type",
+      "lib/breakout?": true,
+      "name": "spacecraft_type",
+      "lib/source": "source/implicitly-joinable",
+      "lib/source-column-alias": "spacecraft_type",
+      "lib/original-display-name": "Spacecraft Type",
+      "source": "breakout",
+      "fk_field_id": 102,
+      "field_ref": [
+       "field",
+       92,
+       {
+        "source-field": 102
+       }
+      ],
+      "lib/transformation-added-base-type": true,
+      "effective_type": "type/Text",
+      "active": true,
+      "id": 92,
+      "lib/desired-column-alias": "dim_spacecraft__via__spacecraft_key__spacecraft_type",
+      "position": 3,
+      "visibility_type": "normal",
+      "display_name": "Spacecraft Key \u2192 Spacecraft Type",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 3,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 8.38888888888889,
+         "mode-fraction": 0.5555555555555556,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "varchar",
+      "semantic_type": "type/Country",
+      "table_id": 11,
+      "lib/deduplicated-name": "agency_country",
+      "lib/original-name": "agency_country",
+      "lib/breakout?": true,
+      "name": "agency_country",
+      "lib/source": "source/implicitly-joinable",
+      "lib/source-column-alias": "agency_country",
+      "lib/original-display-name": "Agency Country",
+      "source": "breakout",
+      "fk_field_id": 102,
+      "field_ref": [
+       "field",
+       96,
+       {
+        "source-field": 102
+       }
+      ],
+      "lib/transformation-added-base-type": true,
+      "effective_type": "type/Text",
+      "active": true,
+      "id": 96,
+      "lib/desired-column-alias": "dim_spacecraft__via__spacecraft_key__agency_country",
+      "position": 7,
+      "visibility_type": "normal",
+      "display_name": "Spacecraft Key \u2192 Agency Country",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 6,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 9.5,
+         "mode-fraction": 0.5,
+         "top-3-fraction": 0.7777777777777778
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "lib/deduplicated-name": "sum",
+      "lib/original-name": "sum",
+      "name": "sum",
+      "lib/source": "source/aggregations",
+      "lib/source-column-alias": "sum",
+      "source": "aggregation",
+      "field_ref": [
+       "aggregation",
+       0
+      ],
+      "effective_type": "type/Integer",
+      "lib/desired-column-alias": "sum",
+      "display_name": "Sum of Low Battery Readings",
+      "base_type": "type/Integer"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 24,
+    "database_id": 2,
+    "metabot_chart_id": null,
+    "enable_embedding": false,
+    "collection_id": null,
+    "query_type": "query",
+    "download_perms": "full",
+    "name": "Low-battery readings by spacecraft type and agency country",
+    "public_uuid_prefix": null,
+    "document_id": null,
+    "last_used_at": "2026-12-01T19:42:27.190638+02:00",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-01T19:42:27.190638+02:00",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "stages": [
+      {
+       "aggregation": [
+        [
+         "sum",
+         {
+          "lib/uuid": "4c6fe5ca-4ce3-4460-b958-2ea11aea41a6"
+         },
+         [
+          "field",
+          {
+           "base-type": "type/Integer",
+           "lib/uuid": "0107ecee-260b-4753-adeb-d19268bf42ca",
+           "effective-type": "type/Integer"
+          },
+          112
+         ]
+        ]
+       ],
+       "lib/type": "mbql.stage/mbql",
+       "source-table": 12,
+       "breakout": [
+        [
+         "field",
+         {
+          "base-type": "type/Text",
+          "source-field": 102,
+          "lib/uuid": "90175bc3-b965-4493-87ec-0c693594cbcf",
+          "effective-type": "type/Text"
+         },
+         92
+        ],
+        [
+         "field",
+         {
+          "base-type": "type/Text",
+          "source-field": 102,
+          "lib/uuid": "fe0df61b-6a86-4208-ae0f-900e27a9ddbb",
+          "effective-type": "type/Text"
+         },
+         96
+        ]
+       ]
+      }
+     ],
+     "lib/type": "mbql/query",
+     "database": 2
+    },
+    "dimension_mappings": null,
+    "id": 46,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "metabot_conversation_id": null,
+    "display": "bar",
+    "archived_directly": false,
+    "entity_id": "oIUufI7xtUvWMBnvhxqb4",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.dimensions": [
+      "spacecraft_type",
+      "agency_country"
+     ],
+     "graph.x_axis.title_text": "Spacecraft type",
+     "graph.y_axis.title_text": "Readings with battery < 20 %",
+     "stackable.stack_type": "stacked",
+     "graph.metrics": [
+      "sum"
+     ]
+    },
+    "metabase_version": "v0.65.8 (b59d815)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-01T19:42:27.190638+02:00",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-01T19:42:27.372791+02:00",
+   "col": 12,
+   "id": 43,
+   "parameter_mappings": [
+    {
+     "parameter_id": "date",
+     "card_id": 46,
+     "target": [
+      "dimension",
+      [
+       "field",
+       73,
+       {
+        "source-field": 103
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "sctype",
+     "card_id": 46,
+     "target": [
+      "dimension",
+      [
+       "field",
+       92,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    },
+    {
+     "parameter_id": "country",
+     "card_id": 46,
+     "target": [
+      "dimension",
+      [
+       "field",
+       96,
+       {
+        "source-field": 102
+       }
+      ]
+     ]
+    }
+   ],
+   "card_id": 46,
+   "entity_id": "KEgVvY03-z397UrG71QWH",
+   "visualization_settings": {},
+   "size_y": 7,
+   "dashboard_id": 2,
+   "created_at": "2026-12-01T19:42:27.372791+02:00",
+   "row": 10
+  }
+ ],
+ "embedding_type": null,
+ "creator": {
+  "email": "admin@spacemission.local",
+  "first_name": "Space",
+  "is_data_analyst": false,
+  "last_login": "2026-12-01T19:42:26.706452+02:00",
+  "is_qbnewb": true,
+  "is_superuser": true,
+  "id": 1,
+  "last_name": "Admin",
+  "tenant_id": null,
+  "date_joined": "2026-12-01T19:41:35.471327+02:00",
+  "common_name": "Space Admin"
+ },
+ "initially_published_at": null,
+ "can_write": true,
+ "can_set_cache_policy": true,
+ "tabs": [],
+ "enable_embedding": false,
+ "collection_id": null,
+ "show_in_getting_started": false,
+ "name": "Spacecraft Operations - Executive Dashboard",
+ "is_remote_synced": false,
+ "width": "fixed",
+ "public_uuid_prefix": null,
+ "caveats": null,
+ "collection_authority_level": null,
+ "creator_id": 1,
+ "can_restore": false,
+ "moderation_reviews": [],
+ "updated_at": "2026-12-01T19:42:27.222074+02:00",
+ "made_public_by_id": null,
+ "embedding_params": null,
+ "cache_ttl": null,
+ "last_used_param_values": {},
+ "id": 2,
+ "last_viewed_at": "2026-12-01T19:42:27.222074+02:00",
+ "position": null,
+ "archived_directly": false,
+ "entity_id": "TeLTrSv9VXfSBtdkNicT2",
+ "param_fields": {
+  "date": [
+   {
+    "semantic_type": null,
+    "table_id": 9,
+    "name": "full_date",
+    "has_field_values": "none",
+    "settings": null,
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "effective_type": "type/Date",
+    "id": 73,
+    "target": null,
+    "display_name": "Full Date",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "sctype": [
+   {
+    "semantic_type": "type/Category",
+    "table_id": 11,
+    "name": "spacecraft_type",
+    "has_field_values": "list",
+    "settings": null,
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "effective_type": "type/Text",
+    "id": 92,
+    "target": null,
+    "display_name": "Spacecraft Type",
+    "name_field": null,
+    "base_type": "type/Text"
+   }
+  ],
+  "country": [
+   {
+    "semantic_type": "type/Country",
+    "table_id": 11,
+    "name": "agency_country",
+    "has_field_values": "list",
+    "settings": null,
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "effective_type": "type/Text",
+    "id": 96,
+    "target": null,
+    "display_name": "Agency Country",
+    "name_field": null,
+    "base_type": "type/Text"
+   }
+  ]
+ },
+ "last-edit-info": {
+  "id": 1,
+  "email": "admin@spacemission.local",
+  "first_name": "Space",
+  "last_name": "Admin",
+  "timestamp": "2026-12-01T19:42:27.416377+02:00"
+ },
+ "collection": {
+  "metabase.collections.models.collection.root/is-root?": true,
+  "authority_level": null,
+  "name": "Our analytics",
+  "is_personal": false,
+  "id": "root",
+  "is_remote_synced": false,
+  "can_write": true
+ },
+ "parameters": [
+  {
+   "id": "date",
+   "name": "Date",
+   "slug": "date",
+   "type": "date/all-options"
+  },
+  {
+   "id": "sctype",
+   "name": "Spacecraft type",
+   "slug": "spacecraft_type",
+   "type": "string/="
+  },
+  {
+   "id": "country",
+   "name": "Agency country",
+   "slug": "agency_country",
+   "type": "string/="
+  }
+ ],
+ "auto_apply_filters": true,
+ "created_at": "2026-12-01T19:42:27.222074+02:00",
+ "public_uuid": null,
+ "points_of_interest": null,
+ "can_delete": false
+}

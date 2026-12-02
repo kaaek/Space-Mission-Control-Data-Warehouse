@@ -1,0 +1,144 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1120" viewBox="0 0 1640 1120" font-family="Helvetica, Arial, sans-serif"><text x="820.0" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#222">Data warehouse constellation: two fact tables sharing four conformed dimensions</text><line x1="310.0" y1="391.3" x2="640.0" y2="230.7" stroke="#555" stroke-width="1.6"/><text x="328.3" y="396.4" font-size="12" font-weight="700" fill="#333" text-anchor="middle">N</text><text x="621.7" y="233.6" font-size="12" font-weight="700" fill="#333" text-anchor="middle">1</text><line x1="310.0" y1="442.8" x2="640.0" y2="408.2" stroke="#555" stroke-width="1.6"/><text x="326.9" y="454.1" font-size="12" font-weight="700" fill="#333" text-anchor="middle">N</text><text x="623.1" y="404.9" font-size="12" font-weight="700" fill="#333" text-anchor="middle">1</text><line x1="310.0" y1="497.3" x2="640.0" y2="595.7" stroke="#555" stroke-width="1.6"/><text x="322.8" y="514.5" font-size="12" font-weight="700" fill="#333" text-anchor="middle">N</text><text x="627.2" y="586.5" font-size="12" font-weight="700" fill="#333" text-anchor="middle">1</text><line x1="310.0" y1="555.5" x2="640.0" y2="796.5" stroke="#555" stroke-width="1.6"/><text x="317.6" y="576.3" font-size="12" font-weight="700" fill="#333" text-anchor="middle">N</text><text x="632.4" y="783.7" font-size="12" font-weight="700" fill="#333" text-anchor="middle">1</text><line x1="1300.0" y1="397.3" x2="910.0" y2="224.7" stroke="#555" stroke-width="1.6"/><text x="1289.0" y="386.6" font-size="12" font-weight="700" fill="#333" text-anchor="middle">N</text><text x="921.0" y="243.4" font-size="12" font-weight="700" fill="#333" text-anchor="middle">1</text><line x1="1300.0" y1="444.1" x2="910.0" y2="406.9" stroke="#555" stroke-width="1.6"/><text x="1284.9" y="437.6" font-size="12" font-weight="700" fill="#333" text-anchor="middle">N</text><text x="925.1" y="421.4" font-size="12" font-weight="700" fill="#333" text-anchor="middle">1</text><line x1="1300.0" y1="493.6" x2="910.0" y2="599.4" stroke="#555" stroke-width="1.6"/><text x="1282.2" y="493.1" font-size="12" font-weight="700" fill="#333" text-anchor="middle">N</text><text x="927.8" y="607.9" font-size="12" font-weight="700" fill="#333" text-anchor="middle">1</text><line x1="1300.0" y1="546.6" x2="910.0" y2="805.4" stroke="#555" stroke-width="1.6"/><text x="1281.7" y="551.9" font-size="12" font-weight="700" fill="#333" text-anchor="middle">N</text><text x="928.3" y="808.1" font-size="12" font-weight="700" fill="#333" text-anchor="middle">1</text><line x1="1435.0" y1="584.0" x2="1435.0" y2="700.0" stroke="#555" stroke-width="1.6"/><text x="1426.0" y="604.0" font-size="12" font-weight="700" fill="#333" text-anchor="middle">N</text><text x="1444.0" y="688.0" font-size="12" font-weight="700" fill="#333" text-anchor="middle">1</text><rect x="40" y="330" width="270" height="254" rx="6" fill="#fff" stroke="#8b0033" stroke-width="2"/>
+<path d="M40,364 L40,336 Q40,330 46,330 L304,330 Q310,330 310,336 L310,364 Z" fill="#8b0033"/>
+<text x="175.0" y="352" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">dw.fact_telemetry</text>
+<text x="50" y="379" font-size="12.5" font-weight="700" fill="#222">spacecraft_key</text>
+<text x="302" y="379" font-size="10.5" text-anchor="end" fill="#777">PK, FK</text>
+<rect x="41" y="386" width="268" height="22" fill="#f5f5f5"/>
+<text x="50" y="401" font-size="12.5" font-weight="700" fill="#222">reading_ref</text>
+<text x="302" y="401" font-size="10.5" text-anchor="end" fill="#777">PK, DD</text>
+<text x="50" y="423" font-size="12.5" fill="#222">date_key</text>
+<text x="302" y="423" font-size="10.5" text-anchor="end" fill="#777">FK</text>
+<rect x="41" y="430" width="268" height="22" fill="#f5f5f5"/>
+<text x="50" y="445" font-size="12.5" fill="#222">time_key</text>
+<text x="302" y="445" font-size="10.5" text-anchor="end" fill="#777">FK</text>
+<text x="50" y="467" font-size="12.5" fill="#222">orbit_key</text>
+<text x="302" y="467" font-size="10.5" text-anchor="end" fill="#777">FK</text>
+<rect x="41" y="474" width="268" height="22" fill="#f5f5f5"/>
+<text x="50" y="489" font-size="12.5" fill="#8b0033">battery_level_pct</text>
+<text x="302" y="489" font-size="10.5" text-anchor="end" fill="#777">measure</text>
+<text x="50" y="511" font-size="12.5" fill="#8b0033">temperature_c</text>
+<text x="302" y="511" font-size="10.5" text-anchor="end" fill="#777">measure</text>
+<rect x="41" y="518" width="268" height="22" fill="#f5f5f5"/>
+<text x="50" y="533" font-size="12.5" fill="#8b0033">signal_strength_dbm</text>
+<text x="302" y="533" font-size="10.5" text-anchor="end" fill="#777">measure</text>
+<text x="50" y="555" font-size="12.5" fill="#8b0033">reading_count</text>
+<text x="302" y="555" font-size="10.5" text-anchor="end" fill="#777">measure</text>
+<rect x="41" y="562" width="268" height="22" fill="#f5f5f5"/>
+<text x="50" y="577" font-size="12.5" fill="#8b0033">low_battery_flag</text>
+<text x="302" y="577" font-size="10.5" text-anchor="end" fill="#777">measure</text><rect x="1300" y="330" width="270" height="254" rx="6" fill="#fff" stroke="#8b0033" stroke-width="2"/>
+<path d="M1300,364 L1300,336 Q1300,330 1306,330 L1564,330 Q1570,330 1570,336 L1570,364 Z" fill="#8b0033"/>
+<text x="1435.0" y="352" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">dw.fact_contact_pass</text>
+<text x="1310" y="379" font-size="12.5" font-weight="700" fill="#222">spacecraft_key</text>
+<text x="1562" y="379" font-size="10.5" text-anchor="end" fill="#777">PK, FK</text>
+<rect x="1301" y="386" width="268" height="22" fill="#f5f5f5"/>
+<text x="1310" y="401" font-size="12.5" font-weight="700" fill="#222">station_key</text>
+<text x="1562" y="401" font-size="10.5" text-anchor="end" fill="#777">PK, FK</text>
+<text x="1310" y="423" font-size="12.5" font-weight="700" fill="#222">pass_ref</text>
+<text x="1562" y="423" font-size="10.5" text-anchor="end" fill="#777">PK, DD</text>
+<rect x="1301" y="430" width="268" height="22" fill="#f5f5f5"/>
+<text x="1310" y="445" font-size="12.5" fill="#222">date_key</text>
+<text x="1562" y="445" font-size="10.5" text-anchor="end" fill="#777">FK</text>
+<text x="1310" y="467" font-size="12.5" fill="#222">time_key</text>
+<text x="1562" y="467" font-size="10.5" text-anchor="end" fill="#777">FK</text>
+<rect x="1301" y="474" width="268" height="22" fill="#f5f5f5"/>
+<text x="1310" y="489" font-size="12.5" fill="#222">orbit_key</text>
+<text x="1562" y="489" font-size="10.5" text-anchor="end" fill="#777">FK</text>
+<text x="1310" y="511" font-size="12.5" fill="#8b0033">duration_minutes</text>
+<text x="1562" y="511" font-size="10.5" text-anchor="end" fill="#777">measure</text>
+<rect x="1301" y="518" width="268" height="22" fill="#f5f5f5"/>
+<text x="1310" y="533" font-size="12.5" fill="#8b0033">data_downlinked_mb</text>
+<text x="1562" y="533" font-size="10.5" text-anchor="end" fill="#777">measure</text>
+<text x="1310" y="555" font-size="12.5" fill="#8b0033">downlink_rate_mb_per_min</text>
+<text x="1562" y="555" font-size="10.5" text-anchor="end" fill="#777">measure</text>
+<rect x="1301" y="562" width="268" height="22" fill="#f5f5f5"/>
+<text x="1310" y="577" font-size="12.5" fill="#8b0033">pass_count</text>
+<text x="1562" y="577" font-size="10.5" text-anchor="end" fill="#777">measure</text><rect x="640" y="60" width="270" height="210" rx="6" fill="#fff" stroke="#00695c" stroke-width="2"/>
+<path d="M640,94 L640,66 Q640,60 646,60 L904,60 Q910,60 910,66 L910,94 Z" fill="#00695c"/>
+<text x="775.0" y="82" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">dw.dim_date</text>
+<text x="650" y="109" font-size="12.5" font-weight="700" fill="#222">date_key</text>
+<text x="902" y="109" font-size="10.5" text-anchor="end" fill="#777">PK</text>
+<rect x="641" y="116" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="131" font-size="12.5" fill="#222">full_date</text>
+<text x="650" y="153" font-size="12.5" fill="#222">day_name / day_type</text>
+<rect x="641" y="160" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="175" font-size="12.5" fill="#222">month_name, year_month</text>
+<text x="650" y="197" font-size="12.5" fill="#222">quarter_label, year_quarter</text>
+<rect x="641" y="204" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="219" font-size="12.5" fill="#222">year_num</text>
+<text x="650" y="241" font-size="12.5" fill="#00695c">sunspot_number</text>
+<text x="902" y="241" font-size="10.5" text-anchor="end" fill="#777">ext</text>
+<rect x="641" y="248" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="263" font-size="12.5" fill="#00695c">solar_activity_level</text>
+<text x="902" y="263" font-size="10.5" text-anchor="end" fill="#777">ext</text><rect x="640" y="300" width="270" height="188" rx="6" fill="#fff" stroke="#00695c" stroke-width="2"/>
+<path d="M640,334 L640,306 Q640,300 646,300 L904,300 Q910,300 910,306 L910,334 Z" fill="#00695c"/>
+<text x="775.0" y="322" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">dw.dim_time_of_day</text>
+<text x="650" y="349" font-size="12.5" font-weight="700" fill="#222">time_key</text>
+<text x="902" y="349" font-size="10.5" text-anchor="end" fill="#777">PK</text>
+<rect x="641" y="356" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="371" font-size="12.5" fill="#222">time_of_day</text>
+<text x="650" y="393" font-size="12.5" fill="#222">hour_24</text>
+<rect x="641" y="400" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="415" font-size="12.5" fill="#222">minute_num</text>
+<text x="650" y="437" font-size="12.5" fill="#222">hour_label</text>
+<rect x="641" y="444" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="459" font-size="12.5" fill="#222">day_part</text>
+<text x="650" y="481" font-size="12.5" fill="#222">is_business_hours</text><rect x="640" y="520" width="270" height="232" rx="6" fill="#fff" stroke="#00695c" stroke-width="2"/>
+<path d="M640,554 L640,526 Q640,520 646,520 L904,520 Q910,520 910,526 L910,554 Z" fill="#00695c"/>
+<text x="775.0" y="542" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">dw.dim_orbit</text>
+<text x="650" y="569" font-size="12.5" font-weight="700" fill="#222">orbit_key</text>
+<text x="902" y="569" font-size="10.5" text-anchor="end" fill="#777">PK</text>
+<rect x="641" y="576" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="591" font-size="12.5" fill="#222">orbit_id</text>
+<text x="650" y="613" font-size="12.5" fill="#222">orbit_type</text>
+<rect x="641" y="620" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="635" font-size="12.5" fill="#222">perigee_km</text>
+<text x="650" y="657" font-size="12.5" fill="#222">apogee_km</text>
+<rect x="641" y="664" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="679" font-size="12.5" fill="#222">inclination_deg</text>
+<text x="650" y="701" font-size="12.5" fill="#222">eccentricity</text>
+<rect x="641" y="708" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="723" font-size="12.5" fill="#222">altitude_band</text>
+<text x="650" y="745" font-size="12.5" fill="#222">orbit_shape</text><rect x="640" y="790" width="270" height="210" rx="6" fill="#fff" stroke="#00695c" stroke-width="2"/>
+<path d="M640,824 L640,796 Q640,790 646,790 L904,790 Q910,790 910,796 L910,824 Z" fill="#00695c"/>
+<text x="775.0" y="812" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">dw.dim_spacecraft</text>
+<text x="650" y="839" font-size="12.5" font-weight="700" fill="#222">spacecraft_key</text>
+<text x="902" y="839" font-size="10.5" text-anchor="end" fill="#777">PK</text>
+<rect x="641" y="846" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="861" font-size="12.5" fill="#222">spacecraft_id</text>
+<text x="650" y="883" font-size="12.5" fill="#222">spacecraft_name</text>
+<rect x="641" y="890" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="905" font-size="12.5" fill="#222">spacecraft_type</text>
+<text x="650" y="927" font-size="12.5" fill="#00695c">status</text>
+<text x="902" y="927" font-size="10.5" text-anchor="end" fill="#777">SCD2</text>
+<rect x="641" y="934" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="949" font-size="12.5" fill="#222">agency_name, agency_country</text>
+<text x="650" y="971" font-size="12.5" fill="#222">rocket_model, launch_site_*</text>
+<rect x="641" y="978" width="268" height="22" fill="#f5f5f5"/>
+<text x="650" y="993" font-size="12.5" fill="#00695c">effective_from / _to, is_current</text>
+<text x="902" y="993" font-size="10.5" text-anchor="end" fill="#777">SCD2</text><rect x="1300" y="700" width="270" height="298" rx="6" fill="#fff" stroke="#37474f" stroke-width="2"/>
+<path d="M1300,734 L1300,706 Q1300,700 1306,700 L1564,700 Q1570,700 1570,706 L1570,734 Z" fill="#37474f"/>
+<text x="1435.0" y="722" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">dw.dim_ground_station</text>
+<text x="1310" y="749" font-size="12.5" font-weight="700" fill="#222">station_key</text>
+<text x="1562" y="749" font-size="10.5" text-anchor="end" fill="#777">PK</text>
+<rect x="1301" y="756" width="268" height="22" fill="#f5f5f5"/>
+<text x="1310" y="771" font-size="12.5" fill="#222">station_id</text>
+<text x="1310" y="793" font-size="12.5" fill="#222">station_name</text>
+<rect x="1301" y="800" width="268" height="22" fill="#f5f5f5"/>
+<text x="1310" y="815" font-size="12.5" fill="#222">latitude</text>
+<text x="1310" y="837" font-size="12.5" fill="#222">longitude</text>
+<rect x="1301" y="844" width="268" height="22" fill="#f5f5f5"/>
+<text x="1310" y="859" font-size="12.5" fill="#222">elevation_m</text>
+<text x="1310" y="881" font-size="12.5" fill="#222">antenna_count</text>
+<rect x="1301" y="888" width="268" height="22" fill="#f5f5f5"/>
+<text x="1310" y="903" font-size="12.5" fill="#222">agency_name</text>
+<text x="1310" y="925" font-size="12.5" fill="#222">agency_country</text>
+<rect x="1301" y="932" width="268" height="22" fill="#f5f5f5"/>
+<text x="1310" y="947" font-size="12.5" fill="#222">hemisphere_ns</text>
+<text x="1310" y="969" font-size="12.5" fill="#222">hemisphere_ew</text>
+<rect x="1301" y="976" width="268" height="22" fill="#f5f5f5"/>
+<text x="1310" y="991" font-size="12.5" fill="#222">latitude_band</text><text x="40" y="960" font-size="12" fill="#444" font-weight="700">Legend</text>
+<rect x="40" y="970" width="16" height="12" fill="#8b0033"/><text x="64" y="981" font-size="12" fill="#333">fact table</text>
+<rect x="40" y="990" width="16" height="12" fill="#00695c"/><text x="64" y="1001" font-size="12" fill="#333">conformed dimension</text>
+<rect x="40" y="1010" width="16" height="12" fill="#37474f"/><text x="64" y="1021" font-size="12" fill="#333">dimension</text>
+<text x="40" y="1044" font-size="11" fill="#555">PK primary key · FK foreign key · DD degenerate dimension</text>
+<text x="40" y="1060" font-size="11" fill="#555">SCD2 = Type 2 attribute · ext = from external file · measure = fact measure</text></svg></body></html>
