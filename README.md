@@ -5,6 +5,31 @@ Authors: Rayna Mhanna, Khalil El Kaaki
 
 DBMS: PostgreSQL 18 (`psql` client). All scripts are plain SQL (stored procedures, functions, views). No ETL tool, import wizard or external preprocessing is used; the only non-SQL parts are the ERDPlus diagrams (design) and the Metabase dashboard (BI front-end).
 
+## Overview
+
+We load two sources into one PostgreSQL database. The first is the operational database of a space agency (29 tables). The second is the public NOAA/SILSO sunspot file. SQL stored procedures clean the data and load it into a warehouse. Two data marts and a Metabase dashboard sit on top.
+
+![Architecture: two sources go through staging and SQL-only ETL into the dw warehouse, which feeds the dm_ops and dm_comms data marts, OLAP queries and the dashboard](docs/images/architecture.png)
+
+*Two sources, SQL-only ETL, one warehouse and two data marts, all in one PostgreSQL database.*
+
+### Star schemas
+
+The warehouse (`dw`) has two fact tables and five dimensions. Telemetry readings and ground-station passes share four conformed dimensions. This lets us combine both facts in one query.
+
+![Constellation schema: fact_telemetry and fact_contact_pass share dim_date, dim_time_of_day, dim_orbit and dim_spacecraft; dim_ground_station belongs to the contact pass fact](docs/images/constellation.png)
+
+*Two fact tables share four conformed dimensions. The spacecraft dimension keeps history with SCD Type 2.*
+
+### Data marts
+
+Each mart is fed from `dw` only. `dm_ops` holds daily telemetry per spacecraft. `dm_comms` holds the detailed ground-station passes.
+
+![Data mart dm_ops (A): fact_daily_telemetry with dim_spacecraft, dim_date and dim_orbit](diagrams/data_mart_a_ops.png)
+![Data mart dm_comms: fact_contact_pass with dim_spacecraft, dim_date, dim_time_of_day and dim_ground_station](diagrams/data_mart_b_comms.png)
+
+*The operations mart (`dm_ops`, first) and the communications mart (`dm_comms`, second).*
+
 ## 1. Folder content
 
 | Path                     | Content                                                                                                                                                                      |
@@ -12,7 +37,9 @@ DBMS: PostgreSQL 18 (`psql` client). All scripts are plain SQL (stored procedure
 | `sql/phase3/`            | Phase III scripts (operational database), a copy of the Phase III deliverables                                                                                               |
 | `sql/p4_*.sql`           | Phase IV scripts (this phase)                                                                                                                                                |
 | `data/SN_d_tot_V2.0.csv` | External data set: NOAA/SILSO daily International Sunspot Number ([source](https://www.sidc.be/SILSO/INFO/sndtotcsv.php), CC BY-NC 4.0, SILSO, Royal Observatory of Belgium) |
-| `diagrams/`              | Star-schema diagrams of the warehouse and the marts (PNG).                                                                                                                   |
+| `diagrams/`              | Star-schema diagrams of the warehouse and the marts (PNG), including the two data mart diagrams.                                                                             |
+| `docs/images/`           | Resized images used in this README.                                                                                                                                          |
+| `shots/`                 | Screenshots of pgAdmin and Metabase.                                                                                                                                         |
 | `dashboard/`             | Metabase dashboard: export (`metabase_dashboard_export.json`), the script that builds it (`metabase_build.py`), `start_metabase.sh`                                          |
 | `tools/`                 | Report and diagram build scripts. See [`tools/SETUP.md`](tools/SETUP.md)                                                                                                     |
 | `run_all.sh`             | Optional wrapper that runs steps 3 to 9 below in order                                                                                                                       |
@@ -80,6 +107,20 @@ SELECT * FROM etl.run_log ORDER BY log_id;    -- ETL log
 SELECT * FROM etl.dq_issue_log;               -- data-quality issues detected / corrected / rejected
 ```
 
+### Quality checks
+
+The view `etl.v_reconciliation` compares the source with the warehouse. The rule is source rows = warehouse rows + rejected rows.
+
+![pgAdmin showing the reconciliation query with seven checks, all marked MATCH](shots/pgadmin_02_reconciliation_crop.jpg)
+
+*Seven checks compare the source with the warehouse. All seven match once rejected rows are counted.*
+
+The refresh load keeps history with SCD Type 2. When a spacecraft changes status, the old row closes and a new row opens. Old facts keep pointing to the old version.
+
+![pgAdmin showing two spacecraft with an old closed row and a new current row each](shots/pgadmin_03_scd2_crop.jpg)
+
+*Starlink-1007 becomes Decommissioned and IRNSS-1I becomes Active. Each gets a new current row.*
+
 ## 5. Database accounts created by step 5
 
 Training passwords, for the BI tool and the demo.
@@ -101,3 +142,13 @@ Same naming and style as Phase III: snake*case, explicit constraint names (`pk*`
 - **Source:** data mart `dm_ops`, connected with the read-only login `ops_user` / `ops_pass` (host `localhost`, port `5432`, database `space_mission_control`).
 - **Content:** "Spacecraft Operations - Executive Dashboard": 3 number cards, 4 charts (battery by spacecraft, monthly low-battery trend with drill-down month > week > day, signal strength by solar activity and orbit, low-battery readings by spacecraft type and agency country) and 3 slicers (date, spacecraft type, agency country). Screenshots and a user guide are in Chapter 5.8 of the report.
 - **Rebuild:** start Metabase, complete its first-run setup, connect the database as above and run `python3 dashboard/metabase_build.py` (it reads the admin credentials from a local file; adapt the two lines at the top of the script), or import the cards by hand from `metabase_dashboard_export.json`.
+
+![Metabase dashboard in dark theme with three number cards, four charts and three filters](shots/metabase_01_dashboard.jpg)
+
+*The executive dashboard on `dm_ops`: 133,828 readings, 463 low-battery readings and three filters.*
+
+The sunspot data from the external source shows up in the dashboard and in the OLAP queries. Active solar days cost Earth-orbiting spacecraft about 8 dB of signal. Query AQ-04 shows it with `CUBE`.
+
+![psql output of query AQ-04: average signal strength by orbit type and solar activity level](figures/term/aq_04.png)
+
+*Average signal strength drops from about -85 dBm on quiet days to about -93 dBm on active days.*
